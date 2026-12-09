@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[포트폴리오 데모] 비앤씨마켓 제로가든 기획전 (0.5초 초고속 롤링 배너)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        }
+
+        /* 포트폴리오 상단 안내 바 */
+        .portfolio-demo-bar {
+            background-color: #222;
+            color: #fff;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .portfolio-demo-bar span {
+            color: #ffd43b;
+            font-weight: bold;
+        }
+
+        /* 상세페이지 전체를 감싸는 컨테이너 스타일 */
+        .detail-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #fff;
+        }
+        /* 이미지 기본 스타일 (여백 제거 및 가로폭 100% 맞춤) */
+        .detail-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 포트폴리오 상단 안내 바 -->
+    <div class="portfolio-demo-bar">
+        <strong>[Portfolio Demo]</strong> 제로가든(Zero Garden) 기획전 상세 페이지 (Vanilla JS 0.5초 고속 이미지 롤링)<br>
+        <span>* 외부 라이브러리 없이 순수 자바스크립트 setInterval(500ms)과 나머지 연산(%)으로 구현한 4종 라인업 순환 배너입니다.</span>
+    </div>
+
+    <div class="detail-container">
+        <!-- 1. 첫 번째 상단 고정 이미지 -->
+        <img src="./zerogarden_detail_1.jpg" alt="제로가든 상세페이지 상단">
+
+        <!-- 2. 0.5초 단위로 반복 노출되는 롤링 이미지 -->
+        <img id="rollingImage" src="./zerogarden_detail_bake.jpg" alt="제로가든 라인업 롤링">
+
+        <!-- 3. 마지막 하단 고정 이미지 -->
+        <img src="./zerogarden_detail_2.jpg" alt="제로가든 상세페이지 하단">
+    </div>
+
+    <script>
+        // 반복 노출될 이미지 경로 배열
+        const rollingImages = [
+            "./zerogarden_detail_bake.jpg",
+            "./zerogarden_detail_bread.jpg",
+            "./zerogarden_detail_cookie.jpg",
+            "./zerogarden_detail_multi.jpg"
+        ];
+
+        let currentIndex = 0;
+        const rollingImgElement = document.getElementById("rollingImage");
+
+        // setInterval을 사용하여 0.5초(500ms)마다 이미지 변경
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % rollingImages.length;
+            rollingImgElement.src = rollingImages[currentIndex];
+        }, 500); 
+    </script>
+
+</body>
+</html>
